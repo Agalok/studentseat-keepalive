@@ -1,0 +1,17 @@
+name: keepalive
+# Pings the Studentseat bot every ten minutes so the free Render instance does
+# not sleep. A sleeping instance makes the first message wait 30-50 seconds.
+# This repository holds nothing else: no code, no secrets. The ping is a plain
+# GET, so it cannot post, approve or change anything.
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+permissions: {}
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Ping the service
+        run: curl -sS -m 90 -o /dev/null -w 'status %{http_code} in %{time_total}s\n' https://studentseat-bot.onrender.com/
